@@ -633,6 +633,25 @@ footer button[title=Discord],footer button[title=Discord] svg,.tool0,.tool0 svg{
 #visits svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
 #visits svg circle{fill:currentColor;stroke:none}
 #deck.ice #disc{background:radial-gradient(circle,#111823 0 6%,#d7f7ff 7% 9%,#204567 10% 19%,transparent 20%),repeating-radial-gradient(circle,transparent 0 2px,#ffffff24 2px 3px),conic-gradient(#15233e,#90d1fb,#1d4868,#0a162a,#b6e5ff,#305980,#15233e);box-shadow:0 0 0 1px #b0dfff80,0 0 16px #6fbfff36}
+
+article:is([data-status=dnd],[data-status=idle]) #panels #state::before{width:11px;height:11px;vertical-align:-1px}
+article[data-status=dnd] #panels #state::before{background:linear-gradient(#40161b,#40161b) center/7px 2px no-repeat,var(--live)}
+article[data-status=idle] #panels #state::before{background:radial-gradient(circle at 74% 22%,transparent 0 40%,var(--live) 45%)}
+@keyframes sleepTrail{
+ 0%{opacity:0;transform:translate(0,2px) scale(.65)}
+ 18%{opacity:.86}
+ 55%{opacity:1;transform:translate(10px,-3px) scale(.95)}
+ 100%{opacity:0;transform:translate(23px,-12px) scale(1.12)}
+}
+@keyframes quietRed{0%,100%{opacity:1;filter:brightness(1.14)}50%{opacity:.76;filter:brightness(.93)}}
+@keyframes idleMoon{0%,100%{transform:rotate(-12deg)}50%{transform:translateY(-1px) rotate(19deg)}}
+@media(prefers-reduced-motion:no-preference){
+ article[data-status=offline] #panels #state .zzz i{position:absolute;margin:0;bottom:1px;animation:sleepTrail 3s linear infinite!important}
+ article[data-status=offline] #panels #state .zzz i:nth-child(2){animation-delay:-1s!important}
+ article[data-status=offline] #panels #state .zzz i:nth-child(3){animation-delay:-2s!important}
+ article[data-status=dnd] #panels #state::before{animation:quietRed 2.6s ease-in-out infinite!important}
+ article[data-status=idle] #panels #state::before{animation:idleMoon 3.4s ease-in-out infinite!important}
+}
 </style>
 <canvas></canvas><main><article><header></header><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"></span></div>
