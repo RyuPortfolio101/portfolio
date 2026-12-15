@@ -709,11 +709,18 @@ article[data-status=offline] #avatar .sleepMarks{display:flex;left:68%;bottom:75
 
 footer button[title=Discord].blink svg{animation:faceBounce .65s ease!important}
 footer button[title=Roblox].blink svg{animation:brickHop .84s ease-in-out!important}
-footer button[title=Spotify].blink svg{animation:musicBounce .85s ease!important}
-footer button[title=Spotify].blink path{transform-origin:center;animation:musicBeat .42s ease-in-out 2}
+footer button[title=Spotify] svg{color:white;animation:none!important}
+footer button[title=Spotify] path{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ footer button[title=Spotify].blink path{animation:spotifyRipple .62s ease-in-out both}
+ footer button[title=Spotify].blink path:nth-of-type(2){animation-delay:.1s}
+ footer button[title=Spotify].blink path:nth-of-type(3){animation-delay:.2s}
+}
+@keyframes spotifyRipple{0%,100%{transform:none}32%{transform:translateY(-1.3px) rotate(-7deg) scaleX(1.06)}68%{transform:translateY(.55px) rotate(4deg)}}
+
 @keyframes faceBounce{35%{transform:translateY(-3px) rotate(-9deg)}68%{transform:translateY(1px) rotate(5deg)}}
-@keyframes musicBounce{30%{transform:scale(1.13) rotate(-12deg);color:#47e689}68%{transform:scale(1.05) rotate(7deg);color:#47e689}}
-@keyframes musicBeat{50%{transform:translateY(-1px) scaleY(.88)}}
+
+
 .toolBadge{touch-action:manipulation}
 .toolBadge:focus-visible{outline:1px solid #fffa;outline-offset:3px;border-radius:6px}
 @media(max-width:360px){footer{gap:2px}footer button[title]{width:38px;flex-basis:38px}}
@@ -748,7 +755,7 @@ b.onclick=()=>name==='Telegram'?notice():/^https:\/\//.test(links[name])?window.
 
 if(place==='footer'&&name==='Spotify'){
  b.ariaLabel='Spotify · Плейлист Game'
- b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><path d="M5 8.5Q12 6.3 19 10M6 12Q12.5 10.1 18 13.5M7 15.5Q12 14 16.6 16.8" stroke="#111" stroke-width="1.85" stroke-linecap="round" fill="none"/></svg>'
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.15" fill="#080808" stroke="#fff" stroke-width="1.25"/><g stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M5 8.5Q12 6 19 10"/><path d="M6 12Q12.5 9.9 18 13.5"/><path d="M7 15.5Q12 13.8 16.6 16.8"/></g></svg>'
 }
 if(place==='footer'&&['Discord','Roblox','Spotify'].includes(name)){
  const animateIcon=()=>{
