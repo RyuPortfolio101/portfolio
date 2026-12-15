@@ -1246,32 +1246,49 @@ syncLines()
  begin()
 })()
 ;(function countViews(){
-const el=document.getElementById('visits'),key='ryuportfolio101-portfolio-9c4f37'
-async function visit(){
-if(document.hidden||document.prerendering)return
-document.removeEventListener('visibilitychange',visit)
-const cache=key+'-total'
-function draw(num,stale){
- if(!Number.isSafeInteger(num)||num<1)return
- el.lastElementChild.textContent=num.toLocaleString('ru-RU')
- el.title=stale?'Просмотры профиля · последнее значение':'Просмотры профиля'
- el.setAttribute('aria-label',el.title+' '+num)
- el.hidden=false
-}
-try{draw(Number(localStorage.getItem(cache)),true)}catch{}
-let recent=false
-try{recent=Date.now()-Number(sessionStorage.getItem(key))<1800000}catch{}
-try{
-const res=await fetch('https://countapi.mileshilliard.com/api/v1/'+(recent?'get':'hit')+'/'+key,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
-if(!res.ok)return
-const data=await res.json()
-const n=Number(data.value??data.count)
-if(!Number.isSafeInteger(n)||n<1)return
-draw(n,false)
-try{localStorage.setItem(cache,String(n))}catch{}
-try{sessionStorage.setItem(key,String(Date.now()))}catch{}
-}catch{}
-}
-document.addEventListener('visibilitychange',visit)
-visit()
+ const key='ryuportfolio101_unique_913dfbc70d54',seen=key+'-seen',cache=key+'-total'
+ const el=document.getElementById('visits')
+ let timer,total=-1,started=false
+ function draw(n){
+  if(!Number.isSafeInteger(n)||n<0||n<total)return
+  total=n
+  el.lastElementChild.textContent=n.toLocaleString('ru-RU')
+  el.title='Посетители профиля'
+  el.setAttribute('aria-label',el.title+' '+n)
+  el.hidden=false
+ }
+ async function request(method){
+  try{
+   const res=await fetch('https://countapi.mileshilliard.com/api/v1/'+method+'/'+key,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:AbortSignal.timeout(8000)})
+   if(!res.ok){if(method==='get'&&res.status===404)draw(0);return}
+   const data=await res.json(),n=Number(data.value??data.count)
+   if(!Number.isSafeInteger(n)||n<0||n<total)return
+   draw(n)
+   if(localStorage.getItem(cache)!==String(n))localStorage.setItem(cache,String(n))
+  }catch{}
+ }
+ async function register(){
+  if(document.hidden||document.prerendering||started)return
+  started=true
+  try{
+   if(localStorage.getItem(seen))return
+   localStorage.setItem(seen,'1')
+   if(localStorage.getItem(seen)!=='1')return
+  }catch{return}
+  await request('hit')
+ }
+ function schedule(){
+  clearTimeout(timer)
+  if(started||document.hidden||document.prerendering)return
+  timer=setTimeout(()=>{
+   if(navigator.locks?.request)navigator.locks.request(key,register).catch(()=>{})
+   else register()
+  },4000)
+ }
+ try{draw(Number(localStorage.getItem(cache)))}catch{}
+ window.addEventListener('storage',e=>{if(e.key===cache&&e.newValue!==null)draw(Number(e.newValue))})
+ document.addEventListener('visibilitychange',schedule)
+ document.addEventListener('prerenderingchange',schedule)
+ request('get')
+ schedule()
 })()</script></html>
