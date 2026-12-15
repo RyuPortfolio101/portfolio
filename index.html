@@ -675,6 +675,27 @@ article[data-status=idle] #avatar .dot::after{content:"";position:absolute;left:
 @keyframes quietHalo{0%,100%{opacity:.2;transform:scale(.95)}50%{opacity:.95;transform:scale(1.15)}}
 @keyframes moonRock{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
 @keyframes moonSpark{0%,100%{opacity:.45;transform:scale(.65)}50%{opacity:1;transform:scale(1.08)}}
+
+#panels nav button[title=Roblox]{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:14px 16px;background:radial-gradient(ellipse at 0 0,#202126,#101013 68%)!important}
+#panels #rbLogo{width:62px;height:62px;border:1px solid #ffffff35;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#36373b,#17181c);box-shadow:0 4px 10px #0004}
+#panels #rbLogo img{width:100%;height:100%;object-fit:cover;border-radius:0;background:none}
+#panels #rbLogo svg{width:32px;height:32px}
+#panels #rbInfo{display:grid;flex:1;gap:6px;text-align:left;padding:0;align-items:center}
+#panels #rbInfo b{font:700 17px/21px Arial;letter-spacing:-.35px}
+#panels #rbLabel{position:static;display:flex;gap:5px;color:#e0e1e5;font:600 11px/14px Arial}
+#panels #rbLabel:before{display:none}
+#panels #rbLabel svg{width:14px;height:14px;fill:currentColor}
+#panels #rbStats{display:flex;flex-wrap:wrap;gap:5px 12px;color:#bfc0c7;font:12px/16px Arial;font-variant-numeric:tabular-nums}
+#panels #rbStats span{display:inline-flex;align-items:baseline;gap:4px}
+#panels #rbStats strong{font-weight:700;color:white}
+#panels nav #rbInfo em{display:flex;gap:8px;width:fit-content;min-height:28px;margin:2px 0 0;padding:5px 10px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff32;font:600 12px/16px Arial;color:#fafafa}
+#panels nav #rbInfo em svg{width:14px;height:14px}
+footer button[title=Roblox] svg{width:29px;height:29px;fill:currentColor}
+@media(max-width:390px),(min-width:741px) and (max-width:830px){
+ #panels nav button[title=Roblox]{gap:10px;padding:12px}
+ #panels #rbLogo{width:54px;height:54px;border-radius:15px}
+ #panels #rbStats{column-gap:8px;font-size:11px}
+}
 </style>
 <canvas></canvas><main><article><header></header><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -688,7 +709,7 @@ const icons={
 Telegram:'M2 10L22 2 18 22 11 16 18 8 8 14Z',
 'ТГ-канал':'M2 9H7L21 3V20L7 14H2ZM5 15L9 16 10 22H6Z',
 Discord:'M5 5Q8 3 10 3L11 5H13L14 3Q17 3 19 5Q23 10 23 18L17 21 15 18Q12 19 9 18L7 21 1 18Q1 10 5 5M7 12a2 2.4 0 1 0 4 0a2 2.4 0 1 0 -4 0M14 12a2 2.4 0 1 0 4 0a2 2.4 0 1 0 -4 0',
-Roblox:'M5 0L24 5 19 24 0 19ZM10 9L9 14 14 15 15 10Z'};
+Roblox:'M5.18 .42 23.58 5.18 18.82 23.58 .42 18.82ZM9.94 8.50 15.50 9.94 14.06 15.50 8.50 14.06Z'};
 for(const key of Object.keys(icons))if(!['Telegram','Discord','Roblox'].includes(key))delete icons[key];
 icons.Steam='';
 let links=JSON.parse($('#urls').textContent);
@@ -710,7 +731,7 @@ if(name==='Steam'){
  b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))turn()})
 }
 if(place==='footer'&&name==='Discord'){b.innerHTML=discordFace}
-if(place==='nav'&&name==='Roblox')b.innerHTML='<span id="rbLogo">'+b.querySelector('svg').outerHTML+'</span><span id="rbInfo"><b>Idropweight</b><small id="rbStats">Roblox</small><em>Открыть профиль<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7"/></svg></em></span><span id="rbLabel">Roblox</span>';
+if(place==='nav'&&name==='Roblox')b.innerHTML='<span id="rbLogo">'+b.querySelector('svg').outerHTML+'</span><span id="rbInfo"><span id="rbLabel">'+b.querySelector('svg').outerHTML+'Roblox</span><b>Idropweight</b><small id="rbStats"></small><em>Открыть профиль<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5 4h7v7"/></svg></em></span>';
 if(place==='nav'&&name==='Roblox')b.ariaLabel='Idropweight — открыть профиль Roblox';$(place).append(b)}}
 
 let nick='';
@@ -1049,8 +1070,14 @@ let rbBusy=false
 function fillRoblox(s){
  if(!s||s.user!==rbUser)return
  for(const key of ['friends','followers','following'])if(Number.isSafeInteger(s[key])&&s[key]>=0)counters[key]=s[key]
- const text=['friends','followers','following'].map((key,i)=>key in counters?['Друзья','Подписчики','Подписки'][i]+': '+counters[key].toLocaleString('ru-RU'):'').filter(Boolean)
- if(text.length)statBox.textContent=text.join(' · ')
+ const stats=[]
+ for(const [key,label] of Object.entries({friends:'Друзья',followers:'Подписчики',following:'Подписки'})){
+ if(!(key in counters))continue
+ const item=document.createElement('span'),value=document.createElement('strong')
+ value.textContent=counters[key].toLocaleString('ru-RU')
+ item.append(label+' ',value);stats.push(item)
+ }
+ if(stats.length)statBox.replaceChildren(...stats)
  if(s.updated)statBox.title='Обновлено '+new Date(s.updated).toLocaleString('ru-RU')
  if(s.avatar&&/^https:\/\/[\w.-]+\.rbxcdn\.com\//.test(s.avatar)&&$('#rbLogo img')?.src!==s.avatar){
  const img=new Image();img.alt='';img.onload=()=>$('#rbLogo').replaceChildren(img);img.src=s.avatar
