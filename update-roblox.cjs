@@ -10,11 +10,16 @@ async function outfit(){
  for(const version of ['v1','v2']){
   try{
    const data=await get('https://avatar.roblox.com/'+version+'/users/'+id+'/avatar')
-   if(Array.isArray(data.assets)){assets=data.assets;break}
+   if(Array.isArray(data.assets)){assets=data.assets
+    const emote=15610015346
+    if(!assets.some(a=>a.id===emote)&&(data.emotes?.some(e=>e.assetId===emote)||assets.some(a=>a.id===93922024554064))){
+     assets.push({id:emote,name:'Yungblud Happier Jump',assetType:{name:'EmoteAnimation'}})
+    }
+    break}
   }catch(e){console.warn(e.message)}
  }
  if(!assets)throw Error('Avatar unavailable')
- const items=assets.filter(a=>Number.isSafeInteger(a.id)&&!/animation|emote/i.test(a.assetType?.name||'')).map(a=>({id:a.id,name:a.name,type:a.assetType?.name}))
+ const items=assets.filter(a=>Number.isSafeInteger(a.id)&&a.assetType?.name!=='AvatarSpawnEffect'&&(!/animation|emote/i.test(a.assetType?.name||'')||a.id===15610015346)).map(a=>({id:a.id,name:a.name,type:a.assetType?.name}))
  if(!items.length)return []
  const ids=items.map(a=>a.id).join(',')
  const thumbs=get('https://thumbnails.roblox.com/v1/assets?assetIds='+ids+'&returnPolicy=PlaceHolder&size=150x150&format=Png&isCircular=false').then(j=>{
