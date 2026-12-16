@@ -1254,7 +1254,7 @@ function drawOutfit(items){
  const snapshot=valid.length===6&&order.every(id=>valid.some(a=>a.id===id))
  if(snapshot){
  valid.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
- valid.forEach((a,i)=>{valid[i]={...a,name:i===0?'O_o':a.name,offSale:false,price:[60,60,40,31,4,4][i]}})
+ valid.forEach((a,i)=>{valid[i]={...a,name:i===0?'O_o':a.name,offSale:false,price:[105,105,40,55,5,5][i]}})
  }
  const list=$('#outfitList'),sum=$('#outfitSum')
  if(list.dataset.items===JSON.stringify(valid))return
