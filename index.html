@@ -931,6 +931,32 @@ body>#deck#deck.hasLyrics{grid-template-areas:"disc track bars" "seek seek clock
 #songTimeline .played{display:block;position:relative;height:100%;background:#fff;border-radius:inherit;box-shadow:0 0 7px #ffffff55}
 #songTimeline .played:after{content:"";position:absolute;right:-3px;top:-1.5px;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 7px #ffffff9c}
 @media(prefers-reduced-motion:no-preference){#songTimeline .played{transition:width .3s linear}}
+
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px max(10px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ body>main{width:100%;max-width:754px;margin:0}
+ body>#deck#deck{position:relative;inset:auto;width:min(100%,380px);max-width:100%;align-self:flex-end;margin:12px 0 0;background:linear-gradient(115deg,#10101466,#0002)}
+ #panels,article,section,#about,#games,#fitTray,#outfitList,.profileBottom,footer,#listening{min-width:0;max-width:100%;box-sizing:border-box}
+ #listening:not([hidden]){grid-template-columns:auto minmax(0,1fr) auto;padding:12px;column-gap:9px}
+ .profileBottom footer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;justify-items:center;max-width:320px;margin-inline:auto}
+ .profileBottom footer :is(button[data-social],#joinServer){width:100%;min-width:0;max-width:48px;height:44px;padding:0}
+ .profileBottom{justify-content:space-between}
+ #panels #who #state{font-size:11px}
+ #panels #presence{padding-inline:12px}
+ #outfitList a{min-width:0;max-width:100%}
+ #deck#deck #gain{min-width:0}
+}
+@media(max-width:600px){#panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){
+ #panels nav .rbCard{padding:11px;gap:9px}
+ #panels nav #rbLogo{width:44px;height:44px}
+ #panels nav #rbStats{gap:3px 7px}
+ article .roles{gap:9px}
+ #about #skills{flex-wrap:wrap;gap:8px}
+ #listening img{width:43px;height:43px}
+ #listening small{font-size:11px}
+}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -1028,9 +1054,34 @@ function identity(n){
 }
 
 
+
+let spotifyAnchor=null,refreshProgress=null,clockBusy=false
+function spotifyTime(){
+ return spotifyAnchor ? spotifyAnchor.utc+(performance.now()-spotifyAnchor.local) : Date.now()
+}
+async function calibrateSpotify(){
+ if(clockBusy||document.hidden)return
+ clockBusy=true
+ try{
+  const url=new URL(location.pathname,location.origin)
+  url.searchParams.set('clock',String(Date.now()))
+  const begin=performance.now()
+  const response=await fetch(url,{method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)})
+  const finish=performance.now(),utc=Date.parse(response.headers.get('date'))
+  if(!response.ok||!Number.isFinite(utc)||finish-begin>3500||Number(response.headers.get('age'))>1)return
+  spotifyAnchor={utc:utc+500,local:(begin+finish)/2}
+  refreshProgress?.()
+ }catch{}finally{clockBusy=false}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){spotifyAnchor=null;calibrateSpotify()}
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)calibrateSpotify()})
+calibrateSpotify()
+
 let listeningTimer
 function syncListeningTime(stamps){
- clearInterval(listeningTimer)
+ clearInterval(listeningTimer);refreshProgress=null
  const row=document.getElementById('songTimeline')
  const millis=v=>Number(v)<1e11?Number(v)*1000:Number(v)
  const start=millis(stamps?.start),end=millis(stamps?.end)
@@ -1040,12 +1091,13 @@ function syncListeningTime(stamps){
  row.lastElementChild.textContent=format(end-start)
  const fill=row.querySelector('.played')
  function tick(){
-  const played=Math.min(end-start,Math.max(0,Date.now()-start))
+  const played=Math.min(end-start,Math.max(0,spotifyTime()-start))
   row.firstElementChild.textContent=format(played)
   fill.style.width=(100*played/(end-start))+'%'
-  if(played>=end-start)clearInterval(listeningTimer)
+  if(played>=end-start&&spotifyAnchor)clearInterval(listeningTimer)
  }
- listeningTimer=setInterval(tick,500)
+ refreshProgress=tick
+ listeningTimer=setInterval(()=>{if(!document.hidden)tick()},500)
  tick()
 }
 function showListening(song,stamps){
