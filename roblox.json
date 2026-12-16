@@ -2,6 +2,56 @@
   "user": "1890616571",
   "friends": 12,
   "followers": 12,
-  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-D97F38CEEFBAD4DF48230437C10DCBD5-Png/150/150/AvatarBust/Png/noFilter",
-  "updated": "2026-12-15T19:45:42.152Z"
+  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-14F78EDED223A81FC09D9D04667F94E6-Png/150/150/AvatarBust/Png/noFilter",
+  "outfit": [
+    {
+      "id": 90451873203405,
+      "name": "O_o - Head",
+      "type": "DynamicHead",
+      "image": "https://tr.rbxcdn.com/180DAY-377a80ccb2220d2330563a189325c973/150/150/DynamicHead/Png/noFilter",
+      "creator": "Roblox",
+      "offSale": true
+    },
+    {
+      "id": 93922024554064,
+      "name": "seed game's biggest fan ^ - ^",
+      "type": "Hat",
+      "image": "https://tr.rbxcdn.com/180DAY-7659b95a0df44322f9365b91d5f46c14/150/150/Hat/Png/noFilter",
+      "creator": "aimlabfree",
+      "price": 105
+    },
+    {
+      "id": 101013447676041,
+      "name": "Midnight Clause – Black Pinstripe Pants",
+      "type": "Pants",
+      "image": "https://tr.rbxcdn.com/180DAY-01246c7ea641a4e9360d5a4ee44d5d82/150/150/Pants/Png/noFilter",
+      "creator": "Idropweight",
+      "price": 5
+    },
+    {
+      "id": 114883751886011,
+      "name": "Sunring",
+      "type": "AvatarSpawnEffect",
+      "image": "https://tr.rbxcdn.com/180DAY-e3d3a83555f9edf1d9eb9c50b1f63a23/150/150/Image/Png/noFilter",
+      "creator": "Roblox",
+      "offSale": true
+    },
+    {
+      "id": 125097285933389,
+      "name": "Midnight Clause – Black Suit & Tie",
+      "type": "Shirt",
+      "image": "https://tr.rbxcdn.com/180DAY-457c0ad694b6c646406520d88d970c06/150/150/Shirt/Png/noFilter",
+      "creator": "Idropweight",
+      "price": 5
+    },
+    {
+      "id": 137522681436102,
+      "name": "67 chain *bling*",
+      "type": "NeckAccessory",
+      "image": "https://tr.rbxcdn.com/180DAY-4a48cb0008495f240dfb3488e1d53170/150/150/NeckAccessory/Png/noFilter",
+      "creator": "aimlabfree",
+      "price": 55
+    }
+  ],
+  "updated": "2026-12-16T07:18:30.431Z"
 }
