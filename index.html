@@ -941,7 +941,7 @@ body>#deck#deck.hasLyrics{grid-template-areas:"disc track bars" "seek seek clock
  #listening:not([hidden]){grid-template-columns:auto minmax(0,1fr) auto;padding:12px;column-gap:9px}
  .profileBottom footer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;justify-items:center;max-width:320px;margin-inline:auto}
  .profileBottom footer :is(button[data-social],#joinServer){width:100%;min-width:0;max-width:48px;height:44px;padding:0}
- .profileBottom{justify-content:space-between}
+ .profileBottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.profileBottom footer{grid-column:1/-1;width:100%}.profileBottom #visits{grid-column:1;grid-row:2;justify-self:start}.profileBottom #ratings{grid-column:2;grid-row:2;justify-self:end}
  #panels #who #state{font-size:11px}
  #panels #presence{padding-inline:12px}
  #outfitList a{min-width:0;max-width:100%}
