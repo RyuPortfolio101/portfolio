@@ -621,7 +621,7 @@ main article,#presence,nav button[title=Roblox],nav button[title=Roblox]:is(:hov
 #games .gameTile{border-color:#ffffff30}
 #activity .actMark.deadlock{border-radius:50%;clip-path:circle(49%)}
 #about p{text-wrap:pretty}#localtime{align-self:center}
-#panels,#panels *,#panels *::before,#panels *::after{animation:none!important;transition:none!important}
+#panels,#panels *,#panels :where(*:not(#presence,.rbCard,.rimTrace))::before,#panels :where(*:not(.rimTrace))::after{animation:none!important;transition:none!important}
 #panels #presence,#panels nav button[title=Roblox]{background:#101013!important;border-color:#ffffff42!important;box-shadow:none!important;transform:none!important}
 #panels #who,#panels #discordTag,#panels #rbLogo,#panels #rbInfo em,#panels button svg{transform:none!important;scale:none!important;filter:none!important}
 #panels #discordTag{color:#fff}
