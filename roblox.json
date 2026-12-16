@@ -29,14 +29,6 @@
       "price": 5
     },
     {
-      "id": 114883751886011,
-      "name": "Sunring",
-      "type": "AvatarSpawnEffect",
-      "image": "https://tr.rbxcdn.com/180DAY-e3d3a83555f9edf1d9eb9c50b1f63a23/150/150/Image/Png/noFilter",
-      "creator": "Roblox",
-      "offSale": true
-    },
-    {
       "id": 125097285933389,
       "name": "Midnight Clause – Black Suit & Tie",
       "type": "Shirt",
@@ -51,7 +43,15 @@
       "image": "https://tr.rbxcdn.com/180DAY-4a48cb0008495f240dfb3488e1d53170/150/150/NeckAccessory/Png/noFilter",
       "creator": "aimlabfree",
       "price": 55
+    },
+    {
+      "id": 15610015346,
+      "name": "Yungblud Happier Jump",
+      "type": "EmoteAnimation",
+      "image": "https://tr.rbxcdn.com/180DAY-406931817f6084a13c709c3bcb180cd1/150/150/EmoteAnimation/Png/noFilter",
+      "creator": "YUNGBLUD Army",
+      "price": 55
     }
   ],
-  "updated": "2026-12-16T07:18:30.431Z"
+  "updated": "2026-12-16T07:21:58.977Z"
 }
