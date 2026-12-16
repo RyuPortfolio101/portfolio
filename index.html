@@ -873,6 +873,23 @@ body>#deck#deck.hasLyrics{grid-template-areas:"disc track bars" "seek seek clock
 #listening i{display:flex;align-items:center;gap:3px}
 #listening em{width:3px;height:18px;background:white;border-radius:4px}
 @media(prefers-reduced-motion:no-preference){#listening em{animation:musicLevel .72s ease-in-out infinite alternate}#listening em:nth-child(2){animation-delay:-.6s}#listening em:nth-child(3){animation-delay:-.3s}#listening em:last-child{animation-delay:-.9s}@keyframes musicLevel{from{transform:scaleY(.25)}to{transform:scaleY(1)}}}
+
+#panels #presence,#panels nav .rbCard{
+ position:relative;isolation:isolate;
+ background:linear-gradient(115deg,#ffffff0b,transparent 46%,#00000014),#08090c36!important;
+ border-color:#ffffff45!important;
+ box-shadow:inset 0 1px 0 #ffffff12,0 4px 16px #0001!important;
+ text-shadow:0 1px 4px #000;
+}
+@media(prefers-reduced-motion:no-preference){
+ #panels #presence::before,#panels nav .rbCard::before{
+  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(112deg,transparent 35%,#ffffff08 43%,#ffffff19 49%,#ffffff09 53%,transparent 65%) 100% 50% / 360% 100% no-repeat;
+  animation:profileSheen 10s linear infinite;
+ }
+ #panels nav .rbCard::before{animation-delay:2.6s}
+ @keyframes profileSheen{0%{background-position:100% 50%}46%,100%{background-position:0% 50%}}
+}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
