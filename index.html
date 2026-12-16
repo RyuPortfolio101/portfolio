@@ -803,10 +803,21 @@ article .roles{position:absolute;z-index:2;top:18px;left:20px;display:flex;gap:7
 
 
 footer #joinServer{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;color:white;border-radius:50%}
-footer #joinServer .joinPlus{position:absolute;right:2px;bottom:4px;width:16px;height:16px}
+
 footer #joinServer:is(:hover,:focus-visible){background:#ffffff14}
-@media(prefers-reduced-motion:no-preference){footer #joinServer .joinPlus{transition:transform .32s ease}footer #joinServer:is(:hover,:focus-visible,:active) .joinPlus{transform:rotate(90deg) scale(1.12)}}
+
 @media(max-width:680px){footer{gap:clamp(1px,1.2vw,7px)}footer #joinServer,footer button[title]{width:clamp(34px,11vw,44px);flex-basis:clamp(34px,11vw,44px)}}
+
+footer #joinServer .horn{width:30px;height:30px;overflow:visible;fill:currentColor}
+.horn .sound{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:0}
+.horn .speaker{transform-origin:14px 17px}
+@media(prefers-reduced-motion:no-preference){
+ #joinServer.calling .speaker{animation:announceTilt .78s ease-in-out}
+ #joinServer.calling .sound{animation:announceWave .54s .09s ease-out}
+ #joinServer.calling .far{animation-delay:.24s}
+}
+@keyframes announceTilt{0%,100%{transform:none}24%{transform:rotate(-12deg) translateY(-1px)}49%{transform:rotate(5deg)}72%{transform:rotate(-4deg)}}
+@keyframes announceWave{0%{transform:translateX(-2px);opacity:0}28%{opacity:1}100%{transform:translateX(2px);opacity:0}}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -884,7 +895,13 @@ if(place==='footer'&&name==='Discord'){
  const join=document.createElement('a')
  join.id='joinServer';join.href='https://discord.gg/CMJTxsPw9';join.target='_blank';join.rel='noopener noreferrer'
  join.title='Вступить в Чипикао';join.setAttribute('aria-label','Вступить в Discord-сервер Чипикао')
- join.innerHTML=discordFace+'<svg class="joinPlus" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#101012" stroke="white"/><path d="M4.5 8h7M8 4.5v7" stroke="white" stroke-linecap="round" stroke-width="1.8"/></svg>'
+ join.innerHTML='<svg class="horn" viewBox="0 0 32 32" aria-hidden="true"><g class="speaker"><rect x="3" y="11" width="5" height="10" rx="2.3"/><path d="M9.5 11Q16 10 23 4.8Q25 3.4 25 6V26Q25 28.6 23 27.2Q16 22 9.5 21ZM9.7 22.4l4.1 1 1.2 3.9c.7 2.7-3.1 3.2-3.8 1Z"/></g><path class="sound" d="M27 12.5Q30 16 27 19.5"/><path class="sound far" d="M30 9Q35 16 30 23"/></svg>'
+ const announce=()=>{
+ if(join.classList.contains('calling')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ join.classList.add('calling')
+ setTimeout(()=>join.classList.remove('calling'),810)
+ }
+ for(const ev of ['pointerenter','pointerdown','focus'])join.addEventListener(ev,announce)
  $(place).append(join)
 }
 }}
