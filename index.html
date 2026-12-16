@@ -1604,32 +1604,6 @@ function syncLines(){
 }
 for(const ev of ['timeupdate','seeked','loadedmetadata'])player.addEventListener(ev,syncLines)
 syncLines()
-;(function autoMusic(){
- let pending=true
- function clear(){
- pending=false
- document.removeEventListener('click',gesture,true)
- document.removeEventListener('keydown',gesture,true)
- document.removeEventListener('visibilitychange',begin)
- }
- function gesture(e){
- if(!pending||!e.isTrusted||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return
- if(e.target.closest('#transport')){clear();return}
- if(!document.hidden&&player.paused)player.play().catch(()=>{})
- }
- function begin(){
- if(document.hidden||document.prerendering||!pending)return
- document.removeEventListener('visibilitychange',begin)
- player.play().catch(()=>{})
- }
- player.addEventListener('playing',clear,{once:true})
- document.addEventListener('click',gesture,true)
- document.addEventListener('keydown',gesture,true)
- document.addEventListener('visibilitychange',begin)
- begin()
-})()
-
 ;(function socialHints(){
  const names={Telegram:['Telegram','Soon...'],Discord:['Discord','Ryu · @tiryuif'],Server:['Discord-сервер','Чипикао'],Roblox:['Roblox','Idropweight'],Steam:['Steam','Ryu'],Spotify:['Spotify','Плейлист · Game']}
  let active,timer
