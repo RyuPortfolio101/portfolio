@@ -957,6 +957,26 @@ body>#deck#deck.hasLyrics{grid-template-areas:"disc track bars" "seek seek clock
  #listening img{width:43px;height:43px}
  #listening small{font-size:11px}
 }
+
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+ main,main article{perspective:none!important;transform:none!important;animation:none!important;transition:none!important}
+ main article header::before{background-image:linear-gradient(#080808f5,#080808b8 32%,transparent 65%),url(Sakura.gif)}
+ main article .roles,main article .profileBottom footer{
+  isolation:isolate;transform:translateZ(0)!important;backface-visibility:hidden;
+  animation:none!important;transition:none!important;opacity:1!important;filter:none!important
+ }
+ main article :is(.roles,.profileBottom footer) *,
+ main article :is(.roles,.profileBottom footer) *::before,
+ main article :is(.roles,.profileBottom footer) *::after{
+  animation:none!important;transition:none!important;filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important
+ }
+ main article .roles span,main article .profileBottom footer [data-social],main article .profileBottom footer [data-social] svg{
+  opacity:1!important;transform:none!important;scale:none!important;translate:none!important;rotate:none!important
+ }
+ main article .profileBottom footer [data-social]{-webkit-tap-highlight-color:transparent}
+ main article .profileBottom footer [data-social]:active{background:#ffffff20!important;border-radius:50%}
+}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -1266,8 +1286,8 @@ connect()
 let card=$('article'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-let c=$('canvas'),ctx=c.getContext('2d'),snow=Array.from({length:95},()=>[Math.random(),Math.random(),Math.random()*1.6+.45]),last=0;
-function draw(t){if(!reduce)requestAnimationFrame(draw);if(t-last<32)return;last=t;if(c.width!=innerWidth||c.height!=innerHeight){c.width=innerWidth;c.height=innerHeight}ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';for(let [x,y,r] of snow){ctx.globalAlpha=.23+r*.23;ctx.beginPath();ctx.arc(x*c.width+14*Math.sin(t*.0006+y*30),(y*c.height+t*.018*r)%c.height,r,0,7);ctx.fill()}}draw(33);
+let c=$('canvas'),ctx=c.getContext('2d'),mobileSnow=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)'),snow=Array.from({length:mobileSnow.matches?32:95},()=>[Math.random(),Math.random(),Math.random()*1.6+.45]),last=0;
+function draw(t){if(!reduce)requestAnimationFrame(draw);if(t-last<(mobileSnow.matches?60:32)&&last)return;last=t;if(c.width!=innerWidth||c.height!=innerHeight){c.width=innerWidth;c.height=innerHeight}ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';for(let [x,y,r] of snow){ctx.globalAlpha=.23+r*.23;ctx.beginPath();ctx.arc(x*c.width+14*Math.sin(t*.0006+y*30),(y*c.height+t*.018*r)%c.height,r,0,7);ctx.fill()}}draw(33);
 document.querySelectorAll('footer button').forEach((el,i)=>{
  el.style.setProperty('--delay',(.4+i*.065)+'s')
  el.style.setProperty('--effect', ['hop','spin','flight','hop','spin','none','none'][i])
