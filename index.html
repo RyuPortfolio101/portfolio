@@ -760,6 +760,19 @@ article .roles{position:absolute;z-index:2;top:18px;left:20px;display:flex;gap:7
 #outfitSum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;color:#c8c8d1;font:12px/1.4 Arial}
 #outfitSum b{color:white;font-size:14px;white-space:nowrap}
 @media(max-width:650px){#outfitList{grid-template-columns:1fr}#outfit summary{padding:9px 12px;gap:6px}#outfitPreview img{width:26px;height:26px}}
+
+#outfitList{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;padding:0 14px}
+#outfitList a{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:0;background:none;border:0;min-width:0}
+#outfitList img,#outfitList .empty{width:100%;height:auto;aspect-ratio:1;border-radius:12px;background:linear-gradient(140deg,#37373c,#222227);border:1px solid #ffffff15;box-sizing:border-box}
+#outfitList a:hover img{border-color:#fffb}
+#outfitList a>span:last-child{display:flex;flex-direction:column;flex:1;gap:5px}
+#outfitList b{font-size:12px;line-height:1.35}
+#outfitList small{font-size:11px;margin:0 0 4px}
+#outfitList strong{margin-top:auto;display:flex;gap:4px;align-items:center}
+#outfitList strong svg{width:15px;height:15px;fill:currentColor}
+#outfitSum{border-top:1px solid #fff2;margin-top:13px}
+@media(max-width:810px){#outfitList{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+@media(max-width:400px){#outfitList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -1149,6 +1162,12 @@ let rbBusy=false
 function drawOutfit(items){
  if(!Array.isArray(items))return
  const valid=items.filter(x=>Number.isSafeInteger(x.id)&&x.id>0)
+ const order=[90451873203405,93922024554064,15610015346,137522681436102,101013447676041,125097285933389]
+ const snapshot=valid.length===6&&order.every(id=>valid.some(a=>a.id===id))
+ if(snapshot){
+ valid.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
+ valid.forEach((a,i)=>{valid[i]={...a,name:i===0?'O_o':a.name,offSale:false,price:[60,60,40,31,4,4][i]}})
+ }
  const list=$('#outfitList'),preview=$('#outfitPreview'),sum=$('#outfitSum')
  if(list.dataset.items===JSON.stringify(valid))return
  list.dataset.items=JSON.stringify(valid)
@@ -1169,14 +1188,18 @@ function drawOutfit(items){
  }else{const empty=node('span');empty.className='empty';link.append(empty)}
  const priced=!item.offSale&&Number.isSafeInteger(item.price)&&item.price>=0
  const price=node('strong',priced?(item.price?item.price.toLocaleString('ru-RU')+' R$':'Бесплатно'):item.offSale?'Не продаётся':'Цена недоступна')
- if(priced){total+=item.price;count++}else price.className='unpriced'
- info.append(node('b',item.name||'Roblox #'+item.id),node('small',item.creator?'Автор · '+item.creator:'Автор неизвестен'),price)
+ if(priced){
+ total+=item.price;count++
+ if(item.price>0)price.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 0 19 5V15L10 20 1 15V5ZM10 2 3 6V14L10 18 17 14V6ZM6 7 13 6 14 13 7 14Z"/></svg>'+item.price.toLocaleString('ru-RU')
+ price.setAttribute('aria-label',item.price+' Robux')
+ }else price.className='unpriced'
+ info.append(node('b',item.name||'Roblox #'+item.id),node('small',item.creator?'От '+item.creator:'Автор неизвестен'),price)
  link.append(info);list.append(link)
  }
- if(count)sum.append(node('span',count===valid.length?'Стоимость аутфита':'Сумма по известным ценам · '+count+' из '+valid.length),node('b',total.toLocaleString('ru-RU')+' R$'))
+ if(count)sum.append(node('span',snapshot?'Итого · цены на скриншоте Roblox':count===valid.length?'Стоимость аутфита':'Сумма по известным ценам · '+count+' из '+valid.length),node('b',total.toLocaleString('ru-RU')+' R$'))
  else sum.textContent=valid.length?'Нет доступных цен':'Нет надетых предметов'
 }
-drawOutfit([{"id":90451873203405,"name":"O_o - Head","type":"DynamicHead","image":"https://tr.rbxcdn.com/180DAY-377a80ccb2220d2330563a189325c973/150/150/DynamicHead/Png/noFilter","creator":"Roblox","offSale":true},{"id":93922024554064,"name":"seed game's biggest fan ^ - ^","type":"Hat","image":"https://tr.rbxcdn.com/180DAY-7659b95a0df44322f9365b91d5f46c14/150/150/Hat/Png/noFilter","creator":"aimlabfree","price":105},{"id":101013447676041,"name":"Midnight Clause – Black Pinstripe Pants","type":"Pants","image":"https://tr.rbxcdn.com/180DAY-01246c7ea641a4e9360d5a4ee44d5d82/150/150/Pants/Png/noFilter","creator":"Idropweight","price":5},{"id":114883751886011,"name":"Sunring","type":"AvatarSpawnEffect","image":"https://tr.rbxcdn.com/180DAY-e3d3a83555f9edf1d9eb9c50b1f63a23/150/150/Image/Png/noFilter","creator":"Roblox","offSale":true},{"id":125097285933389,"name":"Midnight Clause – Black Suit & Tie","type":"Shirt","image":"https://tr.rbxcdn.com/180DAY-457c0ad694b6c646406520d88d970c06/150/150/Shirt/Png/noFilter","creator":"Idropweight","price":5},{"id":137522681436102,"name":"67 chain *bling*","type":"NeckAccessory","image":"https://tr.rbxcdn.com/180DAY-4a48cb0008495f240dfb3488e1d53170/150/150/NeckAccessory/Png/noFilter","creator":"aimlabfree","price":55}])
+drawOutfit([{"id":90451873203405,"name":"O_o - Head","type":"DynamicHead","image":"https://tr.rbxcdn.com/180DAY-377a80ccb2220d2330563a189325c973/150/150/DynamicHead/Png/noFilter","creator":"Roblox","offSale":true},{"id":93922024554064,"name":"seed game's biggest fan ^ - ^","type":"Hat","image":"https://tr.rbxcdn.com/180DAY-7659b95a0df44322f9365b91d5f46c14/150/150/Hat/Png/noFilter","creator":"aimlabfree","price":105},{"id":101013447676041,"name":"Midnight Clause – Black Pinstripe Pants","type":"Pants","image":"https://tr.rbxcdn.com/180DAY-01246c7ea641a4e9360d5a4ee44d5d82/150/150/Pants/Png/noFilter","creator":"Idropweight","price":5},{"id":125097285933389,"name":"Midnight Clause – Black Suit & Tie","type":"Shirt","image":"https://tr.rbxcdn.com/180DAY-457c0ad694b6c646406520d88d970c06/150/150/Shirt/Png/noFilter","creator":"Idropweight","price":5},{"id":137522681436102,"name":"67 chain *bling*","type":"NeckAccessory","image":"https://tr.rbxcdn.com/180DAY-4a48cb0008495f240dfb3488e1d53170/150/150/NeckAccessory/Png/noFilter","creator":"aimlabfree","price":55},{"id":15610015346,"name":"Yungblud Happier Jump","type":"EmoteAnimation","image":"https://tr.rbxcdn.com/180DAY-406931817f6084a13c709c3bcb180cd1/150/150/EmoteAnimation/Png/noFilter","creator":"YUNGBLUD Army","price":55}])
 function fillRoblox(s){
  if(!s||s.user!==rbUser)return
  drawOutfit(s.outfit)

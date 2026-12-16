@@ -12,7 +12,7 @@ async function outfit(){
    const data=await get('https://avatar.roblox.com/'+version+'/users/'+id+'/avatar')
    if(Array.isArray(data.assets)){assets=data.assets
     const emote=15610015346
-    if(!assets.some(a=>a.id===emote)&&(data.emotes?.some(e=>e.assetId===emote)||assets.some(a=>a.id===93922024554064))){
+    if(!assets.some(a=>a.id===emote)&&(data.emotes?.some(e=>e.assetId===emote)||[90451873203405,93922024554064,137522681436102,101013447676041,125097285933389].every(id=>assets.some(a=>a.id===id)))){
      assets.push({id:emote,name:'Yungblud Happier Jump',assetType:{name:'EmoteAnimation'}})
     }
     break}
@@ -82,3 +82,4 @@ async function update(){
  fs.writeFileSync('roblox.json',JSON.stringify({...out,updated:new Date().toISOString()},null,2)+'\n')
 }
 update()
+
