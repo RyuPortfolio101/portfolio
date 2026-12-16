@@ -31,8 +31,8 @@ dialog{width:min(400px,94%);overflow:auto;background:#101d2a;padding:24px}dialog
 83%{transform:translate(3px,-3px) rotate(4deg)}
 }
 @media(prefers-reduced-motion:no-preference){
-footer button[title="Telegram"].flying svg{animation:flight 1s ease-in-out}
-footer button[title="Telegram"]{--effect:none!important}
+footer button[data-social="Telegram"].flying svg{animation:flight 1s ease-in-out}
+footer button[data-social="Telegram"]{--effect:none!important}
 }
 @keyframes ring{25%,65%{rotate:-16deg}45%,85%{rotate:14deg}}
 @keyframes hop{40%{translate:0 -6px;scale:1.08 .95}75%{translate:0 2px;scale:1 1.08}}
@@ -270,8 +270,8 @@ aside:hover small{translate:none}
 #who{flex:0 1 auto;align-items:flex-start;text-align:left}
 #state{font-size:12px;line-height:1.4}
 #presence img{flex-shrink:0}
-footer button[title="Discord"] .discordFace{animation:none;transition:transform .25s,filter .3s}
-footer button[title="Discord"]:is(:hover,:focus-visible) .discordFace{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 0 5px #000)}
+footer button[data-social="Discord"] .discordFace{animation:none;transition:transform .25s,filter .3s}
+footer button[data-social="Discord"]:is(:hover,:focus-visible) .discordFace{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 0 5px #000)}
 .discordFace .eye{transform-box:fill-box;transform-origin:center;fill:#080808}
 @keyframes closeEye{0%,100%{transform:scaleY(1)}30%,65%{transform:scaleY(.08)}}
 @keyframes smileEye{0%,18%,82%,100%{opacity:0}28%,69%{opacity:1}}
@@ -354,11 +354,11 @@ nav #rbInfo b{color:#fff;background:none;text-shadow:0 1px 4px #000}
 }
 @media(max-width:390px){#deck{grid-template-columns:42px 32px minmax(0,1fr);grid-template-areas:"disc play track" "seek seek seek" "clock clock gain";padding:10px 14px}#deck #disc{width:42px;height:42px}#deck #volume{width:80px}#gain{justify-self:end}#deck #clock{justify-self:start}}
 aside:hover h1,aside h1:focus-within{text-shadow:0 2px 4px #000,0 0 14px #000} 
-footer button[title]{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:transparent;transition:background .24s,box-shadow .24s,transform .24s,filter .24s}
-footer button[title]:is(:hover,:focus-visible,:active){background:#0009;box-shadow:inset 0 0 0 1px #ffffff17;filter:drop-shadow(0 0 8px #000)}
+footer button[data-social]{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:transparent;transition:background .24s,box-shadow .24s,transform .24s,filter .24s}
+footer button[data-social]:is(:hover,:focus-visible,:active){background:#0009;box-shadow:inset 0 0 0 1px #ffffff17;filter:drop-shadow(0 0 8px #000)}
 aside .skills-line{text-align:center;text-wrap:balance}aside .skills-line span{white-space:nowrap}@media(max-width:400px){aside .skills-line{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){
-footer button[title="Spotify"] svg{animation:none;overflow:visible}
+footer button[data-social="Spotify"] svg{animation:none;overflow:visible}
 .spinning .record{transform-origin:16px 16px;animation:vinylTurn 1.18s cubic-bezier(.29,.02,.12,1) both}
 .spinning .grooves path{animation:grooveLift .45s ease-in-out both;animation-delay:calc(.56s + var(--i)*75ms)}
 .spinning .reflection{animation:glint .8s .23s ease-in-out both}
@@ -367,12 +367,12 @@ footer button[title="Spotify"] svg{animation:none;overflow:visible}
 @keyframes glint{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
 }
 article,#about,#deck{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(115deg,#08080836,#00000017);text-shadow:0 1px 4px #000,0 0 10px #000}#portrait{image-rendering:auto;filter:contrast(1.045)} 
-footer button[title="Spotify"]{position:relative;isolation:isolate}
+footer button[data-social="Spotify"]{position:relative;isolation:isolate}
 .sleeve{display:none}
 @media(prefers-reduced-motion:no-preference){
-footer button[title="Spotify"].spinning{overflow:visible;z-index:2}
-footer button[title="Spotify"].spinning .wave{display:none}
-footer button[title="Spotify"].spinning svg{position:relative;animation:slideLP 2s cubic-bezier(.33,0,.22,1) both;pointer-events:none}
+footer button[data-social="Spotify"].spinning{overflow:visible;z-index:2}
+footer button[data-social="Spotify"].spinning .wave{display:none}
+footer button[data-social="Spotify"].spinning svg{position:relative;animation:slideLP 2s cubic-bezier(.33,0,.22,1) both;pointer-events:none}
 .spinning .sleeve{display:flex;align-items:center;justify-content:center;gap:2px;position:absolute;inset:6px;border-radius:6px;pointer-events:none;z-index:1;background:linear-gradient(125deg,#555,#111 46%,#222);border:1px solid #fffb;box-shadow:0 4px 9px #000b;animation:sleeveIn 2s ease both}
 .spinning .sleeve i{width:2px;height:15px;background:white;border-radius:6px;box-shadow:0 0 4px #fffa;animation:vinylEQ .38s ease-in-out infinite alternate;animation-delay:var(--delay)}
 .spinning .record{animation:vinylTurn 1.65s .12s both}
@@ -493,7 +493,7 @@ aside .skills-line{display:flex;align-items:center;flex-wrap:wrap;justify-conten
 @media(max-width:540px){aside .skills-line{gap:4px;font-size:clamp(10px,3vw,12px)}.skills-line .toolBadge{gap:3px}}
 @media(max-width:354px){.skills-line em{display:none}aside .skills-line{column-gap:9px}}
 
-footer button[title=Steam] svg{animation:none;overflow:visible}
+footer button[data-social=Steam] svg{animation:none;overflow:visible}
 .steamArm{transform-origin:20.8px 11.5px}
 .steamEcho{transform-origin:20.8px 11.5px;opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -690,7 +690,7 @@ article[data-status=idle] #avatar .dot::after{content:"";position:absolute;left:
 #panels #rbStats strong{font-weight:700;color:white}
 #panels nav #rbInfo em{display:flex;gap:8px;width:fit-content;min-height:28px;margin:2px 0 0;padding:5px 10px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff32;font:600 12px/16px Arial;color:#fafafa}
 #panels nav #rbInfo em svg{width:14px;height:14px}
-footer button[title=Roblox] svg{width:29px;height:29px;fill:currentColor}
+footer button[data-social=Roblox] svg{width:29px;height:29px;fill:currentColor}
 @media(max-width:390px),(min-width:741px) and (max-width:830px){
  #panels nav button[title=Roblox]{gap:10px;padding:12px}
  #panels #rbLogo{width:54px;height:54px;border-radius:15px}
@@ -707,14 +707,14 @@ article[data-status=offline] #avatar .sleepMarks{display:flex;left:68%;bottom:75
 }
 
 
-footer button[title=Discord].blink svg{animation:faceBounce .65s ease!important}
-footer button[title=Roblox].blink svg{animation:brickHop .84s ease-in-out!important}
-footer button[title=Spotify] svg{color:white;animation:none!important}
-footer button[title=Spotify] path{transform-box:fill-box;transform-origin:center}
+footer button[data-social=Discord].blink svg{animation:faceBounce .65s ease!important}
+footer button[data-social=Roblox].blink svg{animation:brickHop .84s ease-in-out!important}
+footer button[data-social=Spotify] svg{color:white;animation:none!important}
+footer button[data-social=Spotify] path{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
- footer button[title=Spotify].blink path{animation:spotifyRipple .62s ease-in-out both}
- footer button[title=Spotify].blink path:nth-of-type(2){animation-delay:.1s}
- footer button[title=Spotify].blink path:nth-of-type(3){animation-delay:.2s}
+ footer button[data-social=Spotify].blink path{animation:spotifyRipple .62s ease-in-out both}
+ footer button[data-social=Spotify].blink path:nth-of-type(2){animation-delay:.1s}
+ footer button[data-social=Spotify].blink path:nth-of-type(3){animation-delay:.2s}
 }
 @keyframes spotifyRipple{0%,100%{transform:none}32%{transform:translateY(-1.3px) rotate(-7deg) scaleX(1.06)}68%{transform:translateY(.55px) rotate(4deg)}}
 
@@ -723,8 +723,8 @@ footer button[title=Spotify] path{transform-box:fill-box;transform-origin:center
 
 .toolBadge{touch-action:manipulation}
 .toolBadge:focus-visible{outline:1px solid #fffa;outline-offset:3px;border-radius:6px}
-@media(max-width:360px){footer{gap:2px}footer button[title]{width:38px;flex-basis:38px}}
-@media(prefers-reduced-motion:reduce){footer button[title] *, .toolBadge.run *{animation:none!important}}
+@media(max-width:360px){footer{gap:2px}footer button[data-social]{width:38px;flex-basis:38px}}
+@media(prefers-reduced-motion:reduce){footer button[data-social] *, .toolBadge.run *{animation:none!important}}
 
 main article{position:relative}
 article .roles{position:absolute;z-index:2;top:18px;left:20px;display:flex;gap:7px;align-items:center;pointer-events:none}
@@ -806,7 +806,7 @@ footer #joinServer{position:relative;display:grid;place-items:center;width:44px;
 
 footer #joinServer:is(:hover,:focus-visible){background:#ffffff14}
 
-@media(max-width:680px){footer{gap:clamp(1px,1.2vw,7px)}footer #joinServer,footer button[title]{width:clamp(34px,11vw,44px);flex-basis:clamp(34px,11vw,44px)}}
+@media(max-width:680px){footer{gap:clamp(1px,1.2vw,7px)}footer #joinServer,footer button[data-social]{width:clamp(34px,11vw,44px);flex-basis:clamp(34px,11vw,44px)}}
 
 footer #joinServer .horn{width:30px;height:30px;overflow:visible;fill:currentColor}
 .horn .sound{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:0}
@@ -818,6 +818,13 @@ footer #joinServer .horn{width:30px;height:30px;overflow:visible;fill:currentCol
 }
 @keyframes announceTilt{0%,100%{transform:none}24%{transform:rotate(-12deg) translateY(-1px)}49%{transform:rotate(5deg)}72%{transform:rotate(-4deg)}}
 @keyframes announceWave{0%{transform:translateX(-2px);opacity:0}28%{opacity:1}100%{transform:translateX(2px);opacity:0}}
+
+.socialHint{position:fixed;z-index:99999;pointer-events:none;white-space:nowrap;min-width:88px;padding:8px 14px;text-align:center;border:1px solid #ffffff38;border-radius:13px;background:#121215;color:white;box-shadow:0 6px 22px #0008,inset 0 1px #ffffff0c;font:600 13px/1.4 system-ui;opacity:0;transform:translateY(6px) scale(.94);transition:opacity .16s,transform .23s cubic-bezier(.2,.85,.3,1.2)}
+.socialHint small{display:block;color:#babac2;font:500 11px/1.5 system-ui}
+.socialHint:after{content:'';position:absolute;left:var(--arrow);bottom:-5px;width:8px;height:8px;background:#121215;border:solid #ffffff38;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+.socialHint.below:after{top:-5px;transform:translateX(-50%) rotate(225deg)}
+.socialHint.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.socialHint{transition:none}}
 </style>
 <canvas></canvas><main><article><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -843,8 +850,8 @@ const discordFace='<svg class="discordFace" aria-hidden="true" viewBox="0 0 32 2
 $('#discordTag').insertAdjacentHTML('afterbegin',discordFace)
 for(let name in icons){
 for(let place of ['footer',...(['Discord','Roblox'].includes(name)?['nav']:[])]){
-let b=document.createElement('button');b.title=name;b.ariaLabel=name;b.innerHTML='<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+icons[name]+'"/></svg>'+(place=='nav'?'<span><b>Idropweight</b><small>Roblox · Открыть профиль</small></span>':'');
-b.onclick=()=>name==='Telegram'?notice():/^https:\/\//.test(links[name])?window.open(links[name],'_blank','noopener,noreferrer'):undefined;
+let b=document.createElement('button');if(place==='footer')b.dataset.social=name;else b.title=name;b.ariaLabel=name;b.innerHTML='<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+icons[name]+'"/></svg>'+(place=='nav'?'<span><b>Idropweight</b><small>Roblox · Открыть профиль</small></span>':'');
+b.onclick=()=>name==='Telegram'?(place==='footer'?fly():notice()):/^https:\/\//.test(links[name])?window.open(links[name],'_blank','noopener,noreferrer'):undefined;
 
 if(place==='footer'&&name==='Spotify'){
  b.ariaLabel='Spotify · Плейлист Game'
@@ -894,7 +901,7 @@ if(place==='nav'&&name==='Roblox'){
 if(place==='footer'&&name==='Discord'){
  const join=document.createElement('a')
  join.id='joinServer';join.href='https://discord.gg/CMJTxsPw9';join.target='_blank';join.rel='noopener noreferrer'
- join.title='Вступить в Чипикао';join.setAttribute('aria-label','Вступить в Discord-сервер Чипикао')
+ join.dataset.social='Server';join.setAttribute('aria-label','Вступить в Discord-сервер Чипикао')
  join.innerHTML='<svg class="horn" viewBox="0 0 32 32" aria-hidden="true"><g class="speaker"><rect x="3" y="11" width="5" height="10" rx="2.3"/><path d="M9.5 11Q16 10 23 4.8Q25 3.4 25 6V26Q25 28.6 23 27.2Q16 22 9.5 21ZM9.7 22.4l4.1 1 1.2 3.9c.7 2.7-3.1 3.2-3.8 1Z"/></g><path class="sound" d="M27 12.5Q30 16 27 19.5"/><path class="sound far" d="M30 9Q35 16 30 23"/></svg>'
  const announce=()=>{
  if(join.classList.contains('calling')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -1066,7 +1073,7 @@ document.querySelectorAll('footer button').forEach((el,i)=>{
  el.style.setProperty('--effect', ['hop','spin','flight','hop','spin','none','none'][i])
 })
 document.querySelectorAll('label,form button').forEach((el,i)=>el.style.setProperty('--delay',(.04+i*.045)+'s'))
-const plane=document.querySelector('footer button[title="Telegram"]')
+const plane=document.querySelector('footer button[data-social="Telegram"]')
 function fly(){
  if(reduce||plane.classList.contains('flying'))return
  plane.classList.add('flying')
@@ -1077,7 +1084,7 @@ plane.addEventListener('pointerdown',fly)
 plane.addEventListener('focus',fly)
 document.addEventListener('pointerdown',e=>{
  let b=e.target.closest('footer button,form button')
- if(!b||b.title==='Discord'||reduce)return
+ if(!b||b.dataset.social==='Discord'||reduce)return
  let w=document.createElement('span');w.className='wave';b.append(w)
  setTimeout(()=>w.remove(),500)
 })
@@ -1402,6 +1409,46 @@ syncLines()
  document.addEventListener('visibilitychange',begin)
  begin()
 })()
+
+;(function socialHints(){
+ const names={Telegram:['Telegram','Soon...'],Discord:['Discord','Ryu · @tiryuif'],Server:['Discord-сервер','Чипикао'],Roblox:['Roblox','Idropweight'],Steam:['Steam','Ryu'],Spotify:['Spotify','Плейлист · Game']}
+ let active,timer
+ function hide(){clearTimeout(timer);active?.classList.remove('visible');active=null}
+ document.querySelectorAll('footer [data-social]').forEach(button=>{
+  const key=button.dataset.social
+  if(!names[key])return
+  const [label,value]=names[key]
+  button.setAttribute('aria-label',label+' — '+value)
+  const tip=document.createElement('div'),caption=document.createElement('small')
+  tip.className='socialHint'
+  tip.setAttribute('aria-hidden','true')
+  caption.textContent=label
+  tip.append(caption,value)
+  document.body.append(tip)
+  function show(){
+   if(active!==tip)hide()
+   active=tip
+   const r=button.getBoundingClientRect(),center=r.left+r.width/2
+   const x=Math.max(8,Math.min(center-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-8))
+   const below=r.top<tip.offsetHeight+16
+   tip.style.left=x+'px'
+   tip.style.top=(below?r.bottom+10:r.top-tip.offsetHeight-10)+'px'
+   tip.style.setProperty('--arrow',center-x+'px')
+   tip.classList.toggle('below',below)
+   tip.classList.add('visible')
+  }
+  function leave(){if(active===tip)hide()}
+  button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show()})
+  button.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()})
+  button.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){show();clearTimeout(timer);timer=setTimeout(leave,1800)}})
+  button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))show()})
+  button.addEventListener('blur',leave)
+ })
+ addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+ addEventListener('scroll',hide,{passive:true})
+ addEventListener('resize',hide)
+ addEventListener('blur',hide)
+})();
 ;(function countViews(){
  const key='ryuportfolio101_unique_913dfbc70d54',seen=key+'-seen',cache=key+'-total'
  const el=document.getElementById('visits')
