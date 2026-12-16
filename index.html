@@ -1239,7 +1239,7 @@ function drawOutfit(items){
  info.append(node('b',item.name||'Roblox #'+item.id),node('small',item.creator?'От '+item.creator:'Автор неизвестен'),price)
  link.append(info);list.append(link)
  }
- if(count)sum.append(node('span',snapshot?'Итого · цены на скриншоте Roblox':count===valid.length?'Стоимость аутфита':'Сумма по известным ценам · '+count+' из '+valid.length),node('b',total.toLocaleString('ru-RU')))
+ if(count)sum.append(node('span','Итого'),node('b',total.toLocaleString('ru-RU')))
  if(count){sum.lastElementChild.insertAdjacentHTML('afterbegin',coin);sum.lastElementChild.setAttribute('aria-label',total+' Robux')}
  else sum.textContent=valid.length?'Нет доступных цен':'Нет надетых предметов'
 }
