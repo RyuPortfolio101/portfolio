@@ -1085,6 +1085,19 @@ body main #about::after{animation-delay:-7s}
 #about #watch .ticks{position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(white 0deg 1.8deg,transparent 1.8deg 30deg),repeating-conic-gradient(#fff8 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(closest-side,transparent 88%,black 90%)}
 @media(max-width:740px){#about #localtime::before{top:-9px;left:0;width:100%;height:1px;background:linear-gradient(90deg,#fff2,#fffa,#fff2)}#about #localtime{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){body main :is(article,#about,#panels #presence,#panels nav .rbCard)::after{animation:none!important}}
+
+@supports (offset-path: inset(0 round 20px)) and (mask-composite:exclude){
+body main :is(article,#about,#panels #presence,#panels nav .rbCard)::after{content:none}
+main .rimTrace{position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;z-index:5;overflow:hidden;padding:2px;mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude;box-sizing:border-box;--lap:13s;--start:-3s;--size:310px}
+#about .rimTrace{--lap:10s;--start:-7s;--size:240px}
+#panels .rimTrace{--lap:7s;--start:-1s;--size:155px}
+#panels .rbCard .rimTrace{--start:-5s}
+main .rimTrace::before,main .rimTrace::after{content:"";position:absolute;top:0;left:0;width:var(--size);aspect-ratio:1;background:radial-gradient(closest-side,white 0%,#ffffffeb 10%,#ffffff78 38%,transparent 100%);offset-path:inset(1px round 24px);offset-rotate:0deg;animation:traceLap var(--lap) linear var(--start) infinite}
+main .rimTrace::after{animation-delay:calc(var(--start) - var(--lap)*.5);opacity:.65}
+@keyframes traceLap{from{offset-distance:0%}to{offset-distance:100%}}
+@media(max-width:740px){main .rimTrace{--size:190px}#about .rimTrace{--size:170px}}
+@media(prefers-reduced-motion:reduce){main .rimTrace::before,main .rimTrace::after{animation:none;offset-distance:20%}main .rimTrace::after{offset-distance:70%}}
+}
 </style>
 <canvas></canvas><main><article><div id="languages" role="group" aria-label="Язык"><button lang="en" aria-label="English">EN</button><button lang="uk" aria-label="Українська">UA</button><button lang="ru" aria-label="Русский">RU</button></div><header></header><div class="roles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v5"/></svg>3D Artist</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M5 1 23 5 19 23 1 19ZM10 9l-1 5 5 1 1-5Z"/></svg>Roblox Developer</span></div><section><aside>
 <div id="avatar" style="cursor:default"><img id="portrait" alt="Ryu" src="portrait.png"><span class="halo"></span><span class="wing"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="wing right"><svg viewBox="0 0 36 46"><path fill="#f0dfea" d="M32 43C21 41 2 35 2 24Q2 18 11 22C0 4 10 0 19 16C15 -3 28 -3 31 12Q35 27 32 43Z"/><path fill="white" d="M30 36Q23 33 13 29Q4 25 6 22L16 26Q3 9 10 9Q14 9 23 23Q19 1 25 4Q32 8 30 36"/></svg></span><span class="dot"><span class="sleepMarks" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></span></div>
@@ -1906,4 +1919,11 @@ syncLines()
   try{localStorage.setItem('ryu-language',b.lang)}catch{}
  }
 })()
+</script><script>
+document.querySelectorAll('main article,#about,#panels #presence,#panels nav .rbCard').forEach(box=>{
+ const rim=document.createElement('span')
+ rim.className='rimTrace'
+ rim.setAttribute('aria-hidden','true')
+ box.append(rim)
+})
 </script></html>
