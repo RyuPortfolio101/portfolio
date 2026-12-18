@@ -4,12 +4,13 @@ function nextSnapshot(previous,data,now){
  const name=game?game.name.slice(0,100):''
  let start=Number(game?.timestamps?.start)||0
  if(start<1e11)start*=1000
- if(start>now+3000||start<=0)start=0
+ if(!Number.isFinite(start)||start>now+3000||start<=0)start=0
  let {active,last}=previous
  const same=active&&active.name===name&&(!start||Math.abs(start-active.start)<3000||active.estimated&&start<=active.seen)
  if(active&&!same){
-  const end=Math.max(active.seen,Math.min(now,start||now,active.seen+150000))
-  last={name:active.name,duration:Math.max(1,Math.round((end-active.start)/1000)),end,approx:active.estimated||now-active.seen>15000||data.discord_status==='offline'}
+  const live=now-active.seen<=20000&&data.discord_status!=='offline'
+  const end=live?Math.max(active.seen,Math.min(now,start||now)):active.seen
+  last={name:active.name,start:active.start,duration:Math.max(0,Math.floor((end-active.start)/1000)),end,approx:!live||active.estimated,minimum:!live||active.estimated}
  }
  active=name?{name,start:start||(same&&active.start)||now,seen:now,estimated:!start&&(!same||active.estimated)}:null
  return {active,last:last||null}
