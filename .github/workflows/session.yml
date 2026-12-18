@@ -1,0 +1,32 @@
+name: Latest Discord session
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  push:
+    paths: ['.github/workflows/session.yml', 'session.cjs']
+permissions:
+  contents: write
+concurrency: last-discord-session
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace latest snapshot
+        run: |
+          ref=refs/heads/ryu-session-state
+          old=$(git ls-remote origin "$ref" | cut -f1)
+          if [ -n "$old" ]; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:session.json > session.json
+          fi
+          node session.cjs
+          test -s session.json || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w session.json)
+          tree=$(printf '100644 blob %s\tsession.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m 'Current session snapshot')
+          git push --force-with-lease="$ref:$old" origin "$commit:$ref"
