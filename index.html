@@ -1380,7 +1380,7 @@ function drawSession(){
  const action=(work?['Работал в','Worked in','Працював у']:['Играл в','Played','Грав у'])[i]
  const seconds=last.duration,mins=Math.floor(seconds/60)
  const unit=[['ч','мин','с'],['h','min','s'],['год','хв','с']][i]
- const duration=seconds<60&&last.approx?'—':(last.minimum?'≥ ':last.approx?'≈ ':'')+[Math.floor(mins/60),mins%60,seconds<60?seconds:0].map((v,j)=>v?v+' '+unit[j]:'').filter(Boolean).join(' ')||'—'
+ const duration=seconds<=0?'—':(last.minimum?'≥ ':last.approx?'≈ ':'')+[Math.floor(mins/60),mins%60,seconds<60?seconds:0].map((v,j)=>v?v+' '+unit[j]:'').filter(Boolean).join(' ')||'—'
  const age=Math.max(0,Math.floor((Date.now()-last.end)/60000))
  const rel=new Intl.RelativeTimeFormat(['ru','en','uk'][i],{numeric:'auto',style:'short'})
  const when=age>=1440?rel.format(-Math.floor(age/1440),'day'):age>=60?rel.format(-Math.floor(age/60),'hour'):age?rel.format(-age,'minute'):['только что','just now','щойно'][i]
