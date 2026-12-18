@@ -1,14 +1,22 @@
 {
   "user": "1890616571",
+  "followers": 11,
   "friends": 12,
-  "followers": 12,
-  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-14F78EDED223A81FC09D9D04667F94E6-Png/150/150/AvatarBust/Png/noFilter",
+  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-ED1440A03EEB7BB10C74438774BED5BF-Png/150/150/AvatarBust/Png/noFilter",
   "outfit": [
     {
-      "id": 90451873203405,
-      "name": "O_o - Head",
+      "id": 507785305,
+      "name": "8-Bit Bow Tie",
+      "type": "NeckAccessory",
+      "image": "https://tr.rbxcdn.com/180DAY-4ef74f79cddb98f2155a0f7b3fc6f848/150/150/NeckAccessory/Png/noFilter",
+      "creator": "Roblox",
+      "price": 100
+    },
+    {
+      "id": 86291986306904,
+      "name": "Retro Smiley - Head",
       "type": "DynamicHead",
-      "image": "https://tr.rbxcdn.com/180DAY-377a80ccb2220d2330563a189325c973/150/150/DynamicHead/Png/noFilter",
+      "image": "https://tr.rbxcdn.com/180DAY-d13b78c2fb2e65d6798ccb8af3d3a99f/150/150/DynamicHead/Png/noFilter",
       "creator": "Roblox",
       "offSale": true
     },
@@ -37,14 +45,6 @@
       "price": 5
     },
     {
-      "id": 137522681436102,
-      "name": "67 chain *bling*",
-      "type": "NeckAccessory",
-      "image": "https://tr.rbxcdn.com/180DAY-4a48cb0008495f240dfb3488e1d53170/150/150/NeckAccessory/Png/noFilter",
-      "creator": "aimlabfree",
-      "price": 55
-    },
-    {
       "id": 15610015346,
       "name": "Yungblud Happier Jump",
       "type": "EmoteAnimation",
@@ -53,5 +53,5 @@
       "price": 55
     }
   ],
-  "updated": "2026-12-18T06:44:15.815Z"
+  "updated": "2026-12-18T14:00:00.495Z"
 }
