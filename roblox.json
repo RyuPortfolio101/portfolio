@@ -2,16 +2,8 @@
   "user": "1890616571",
   "followers": 11,
   "friends": 12,
-  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-ED1440A03EEB7BB10C74438774BED5BF-Png/150/150/AvatarBust/Png/noFilter",
+  "avatar": "https://tr.rbxcdn.com/30DAY-AvatarBust-4AE3E5E632AB2F5E8CC5D86C090E0711-Png/150/150/AvatarBust/Png/noFilter",
   "outfit": [
-    {
-      "id": 507785305,
-      "name": "8-Bit Bow Tie",
-      "type": "NeckAccessory",
-      "image": "https://tr.rbxcdn.com/180DAY-4ef74f79cddb98f2155a0f7b3fc6f848/150/150/NeckAccessory/Png/noFilter",
-      "creator": "Roblox",
-      "price": 100
-    },
     {
       "id": 86291986306904,
       "name": "Retro Smiley - Head",
@@ -19,6 +11,14 @@
       "image": "https://tr.rbxcdn.com/180DAY-d13b78c2fb2e65d6798ccb8af3d3a99f/150/150/DynamicHead/Png/noFilter",
       "creator": "Roblox",
       "offSale": true
+    },
+    {
+      "id": 88344265599190,
+      "name": "The Creator Awards 2026 Pin",
+      "type": "FrontAccessory",
+      "image": "https://tr.rbxcdn.com/180DAY-9d38b7afb0259e3bad77a19f62e5cd5a/150/150/FrontAccessory/Png/noFilter",
+      "creator": "The Creator Awards",
+      "price": 0
     },
     {
       "id": 93922024554064,
@@ -53,5 +53,5 @@
       "price": 55
     }
   ],
-  "updated": "2026-12-20T08:20:26.365Z"
+  "updated": "2026-12-20T15:17:57.130Z"
 }
